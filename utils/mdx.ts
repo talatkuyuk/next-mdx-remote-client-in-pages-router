@@ -22,6 +22,7 @@ import recmaMdxChangeProps from "recma-mdx-change-props";
 
 import { toTitleCase } from ".";
 import { html } from "./rehype-handlers";
+import { withFrontmatterValues } from "./with-frontmatter-values";
 
 const remarkPlugins: PluggableList = [
   remarkGfm,
@@ -51,7 +52,8 @@ const rehypePlugins: PluggableList = [
   [rehypeRaw, { passThrough: nodeTypes }], // to allow HTML elements in "md" format, "passThrough" is for "mdx" works as well
   rehypeHighlight,
   [rehypeHighlightLines, { showLineNumbers: true }],
-  [rehypeFlexibleSlug, { keepExpressionsAsText: true }], // for the headings like "# {frontmatter.title}"
+  // "keepExpressionsAsText" is for the expressions whose value can't be found
+  [withFrontmatterValues(rehypeFlexibleSlug), { keepExpressionsAsText: true }],
   rehypePreLanguage,
   rehypeImageToolkit,
 ];
