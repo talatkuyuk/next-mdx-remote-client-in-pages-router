@@ -22,5 +22,7 @@ export async function callApi() {
     response as unknown as NextApiResponse,
   );
 
+  if (!status) throw new Error("The API route sent no response");
+
   return Response.json(body, { status });
 }

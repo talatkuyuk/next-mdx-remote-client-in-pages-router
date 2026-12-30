@@ -15,7 +15,11 @@ const handler: NextApiHandler = async (request, response) => {
   const format = getMarkdownExtension(file);
   const source = await getSource(file);
 
-  if (!source) return { props: {} };
+  if (!source) {
+    return response.status(404).json({
+      error: { name: "Error", message: "The source could not found !" },
+    });
+  }
 
   const options: SerializeOptions<Scope> = {
     disableImports: true,
