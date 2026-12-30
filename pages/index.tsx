@@ -1,8 +1,13 @@
+import type { InferGetStaticPropsType } from "next";
 import Head from "next/head";
 
+import { getVersions } from "@/utils/versions";
+import PackageVersions from "@/components/PackageVersions";
 import VisitGithub from "@/components/VisitGithub";
 
-export default function Home() {
+export default function Home({
+  versions,
+}: InferGetStaticPropsType<typeof getStaticProps>) {
   return (
     <>
       <Head>
@@ -17,12 +22,14 @@ export default function Home() {
         <VisitGithub style={{ marginTop: "0" }} />
         <div className="next-mdx-remote-client">next-mdx-remote-client</div>
 
-        <p style={{ textAlign: "center" }}>
+        <PackageVersions versions={versions} />
+
+        <p style={{ marginBottom: "0", textAlign: "center" }}>
           It is a wrapper of the <code>@mdx-js/mdx</code> in order to load MDX
           content.
         </p>
-        <p style={{ textAlign: "center" }}>
-          You can reach the package on{" "}
+        <p style={{ marginTop: "0", textAlign: "center" }}>
+          You can reach <code>next-mdx-remote-client</code> on{" "}
           <a
             href="https://www.npmjs.com/package/next-mdx-remote-client"
             target="_blank"
@@ -41,4 +48,8 @@ export default function Home() {
       </main>
     </>
   );
+}
+
+export async function getStaticProps() {
+  return { props: { versions: getVersions() } };
 }
