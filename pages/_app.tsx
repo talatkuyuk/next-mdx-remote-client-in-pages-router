@@ -25,7 +25,9 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <ThemeProvider enableSystem={false}>
           <Header />
           <ErrorBoundary
-            errorComponent={(state) => <ErrorComponent error={state.error} />}
+            errorComponent={(state) => (
+              <ErrorComponent error={state.error as Error} />
+            )}
           >
             <motion.div
               initial={{ y: 20, opacity: 0 }}
