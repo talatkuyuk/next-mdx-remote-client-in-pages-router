@@ -119,7 +119,19 @@ describe.each(both(Provider, ProviderHydrate))(
 
 describe.each(both(ErrorPage, ErrorHydrate))("test-error, %s", (_, page) => {
   test("the error is displayed in red", async () => {
-    expectRedError(await renderTestPage(page), SYNTAX_ERROR);
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    const props = await loadProps(page.getStaticProps());
+
+    // the details are logged on the server, and the file paths are not sent to the browser
+    expect(consoleError).toHaveBeenCalledExactlyOnceWith(
+      expect.stringContaining("error compiling MDX"),
+    );
+    consoleError.mockRestore();
+    expect(JSON.stringify(props)).not.toContain(process.cwd());
+
+    expectRedError(await renderPage(<page.default {...props} />), SYNTAX_ERROR);
   });
 });
 

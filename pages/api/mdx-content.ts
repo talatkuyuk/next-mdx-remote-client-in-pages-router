@@ -6,7 +6,7 @@ import {
 import { readingTime } from "reading-time-estimator";
 
 import type { Frontmatter, Scope } from "@/types";
-import { getMarkdownExtension } from "@/utils";
+import { getMarkdownExtension, omitErrorDetails } from "@/utils";
 import { getSource } from "@/utils/file";
 import { plugins } from "@/utils/mdx";
 
@@ -33,7 +33,7 @@ const handler: NextApiHandler = async (request, response) => {
     options,
   });
 
-  response.status(200).json(mdxSource);
+  response.status(200).json(omitErrorDetails(mdxSource));
 };
 
 export default handler;

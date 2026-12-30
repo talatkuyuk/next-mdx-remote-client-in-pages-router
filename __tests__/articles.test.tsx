@@ -1,5 +1,5 @@
 import { screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
 import Articles, { getStaticProps as getListProps } from "@/pages/articles";
 import TestPage, {
@@ -190,7 +190,10 @@ test("/articles/article-next-mdx-remote-client-mdx", async () => {
 });
 
 test("/articles/article-with-error-mdx: the error is displayed in red", async () => {
+  // the stack is logged on the server
+  const consoleError = vi.spyOn(console, "error").mockImplementation(() => {});
   const container = await renderArticle("article-with-error-mdx");
+  consoleError.mockRestore();
 
   expectRedError(
     container,

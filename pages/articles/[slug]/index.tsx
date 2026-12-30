@@ -8,6 +8,7 @@ import { MDXClient } from "next-mdx-remote-client";
 import { readingTime } from "reading-time-estimator";
 
 import type { Frontmatter, Scope } from "@/types";
+import { omitErrorDetails } from "@/utils";
 import { plugins, remarkRehypeOptions } from "@/utils/mdx";
 import { getMarkdownFromSlug, getMarkdownFiles } from "@/utils/file";
 import { components } from "@/mdxComponents";
@@ -84,5 +85,5 @@ export async function getStaticProps({ params }: { params: { slug: string } }) {
     options,
   });
 
-  return { props: { mdxSource } };
+  return { props: { mdxSource: omitErrorDetails(mdxSource) } };
 }

@@ -8,7 +8,7 @@ import { hydrateLazy } from "next-mdx-remote-client";
 import { readingTime } from "reading-time-estimator";
 
 import type { Frontmatter, Scope } from "@/types";
-import { getMarkdownExtension } from "@/utils";
+import { getMarkdownExtension, omitErrorDetails } from "@/utils";
 import { plugins } from "@/utils/mdx";
 import { expect } from "@/utils/expect";
 import { getSource } from "@/utils/file";
@@ -81,5 +81,5 @@ export async function getStaticProps() {
     options,
   });
 
-  return { props: { mdxSource } };
+  return { props: { mdxSource: omitErrorDetails(mdxSource) } };
 }
