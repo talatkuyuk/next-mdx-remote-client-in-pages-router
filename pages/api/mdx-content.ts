@@ -21,7 +21,7 @@ const handler: NextApiHandler = async (request, response) => {
     disableImports: true,
     parseFrontmatter: true,
     scope: { readingTime: readingTime(source, { wordsPerMinute: 100 }).text },
-    vfileDataIntoScope: ["toc"], // the "remark-flexible-toc" plugin produces vfile.data.toc
+    vfileDataIntoScope: ["toc"], // the "rehype-flexible-toc" plugin produces vfile.data.toc
     mdxOptions: {
       format,
       ...plugins,
